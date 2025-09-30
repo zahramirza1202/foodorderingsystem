@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Food Ordering - Orders{% endblock %}
+
+{% block content %}
+  <h1 class="text-center my-4 text-pink">📦 Your Orders</h1>
+
+  <div class="container" id="orders-list"></div>
+
+  <script>
+    async function loadOrders() {
+      let res = await fetch("/api/orders");   // ✅ fetch orders
+      let orders = await res.json();
+
+      let list = document.getElementById("orders-list");
+      list.innerHTML = "";
+
+      if (!orders || orders.length === 0) {
+        list.innerHTML = `
+          <div class="alert alert-warning text-center shadow-sm">
+            🌟 You haven’t placed any orders yet. Start by browsing our restaurants!
+          </div>`;
+        return;
+      }
+
+      orders.forEach(order => {
+        let div = document.createElement("div");
+        div.className = "order-card p-3 mb-4 shadow-sm";
+
+        // ✅ format order items properly
+        let itemsHtml = (order.items || []).map(i =>
+          `<li>${i.qty} × ${i.name} (₹${i.price})</li>`
+        ).join("");
+
+        // ✅ fallback if restaurant name missing
+        let restaurantName = order.restaurant || "Unknown Restaurant";
+
+        // ✅ status with pink badge
+        let statusClass = "status-badge";
+        if (order.status === "Completed") statusClass += " completed";
+        else if (order.status === "Pending") statusClass += " pending";
+        else if (order.status === "Cancelled") statusClass += " cancelled";
+        else statusClass += " inprogress";
+
+        div.innerHTML = `
+          <h5 class="text-pink">Order #${order.id}</h5>
+          <p><strong>Restaurant(s):</strong> ${restaurantName}</p>
+          <p><strong>Status:</strong> <span class="${statusClass}">${order.status}</span></p>
+          <p><strong>Date:</strong> ${new Date(order.created_at).toLocaleString()}</p>
+          <ul>${itemsHtml}</ul>
+          <h6 class="text-end text-pink">Total: ₹${order.total}</h6>
+        `;
+
+        list.appendChild(div);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", loadOrders);
+  </script>
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Food Ordering - Cart{% endblock %}
+
+{% block content %}
+  <h1 class="text-center my-4">🛒 Your Cart</h1>
+
+  <div class="container">
+    <div id="cart-list" class="cart-grid"></div>
+
+    <div class="cart-summary shadow-sm p-3 mt-4 rounded">
+      <h4 id="total" class="fw-bold text-end mb-3"></h4>
+      <div class="d-flex justify-content-between">
+        <button class="btn btn-outline-danger" onclick="clearCart()">🗑 Clear Cart</button>
+        <button class="btn btn-success" onclick="checkout()">✅ Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .cart-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .restaurant-cart {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .restaurant-cart h5 {
+      font-weight: 600;
+      color: #0f9d58; /* Swiggy green */
+      margin-bottom: 12px;
+    }
+
+    .cart-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f1f1;
+    }
+
+    .cart-info h6 {
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .cart-qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .qty-btn {
+      background: #f1f1f1;
+      border: none;
+      padding: 4px 10px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      background: #e0e0e0;
+    }
+
+    .cart-price {
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+
+  <script>
+    async function getRestaurantName(rid) {
+      try {
+        let res = await fetch(`/api/restaurants/${rid}`);
+        if (!res.ok) return `Restaurant #${rid}`;
+        let data = await res.json();
+        return data.name || `Restaurant #${rid}`;
+      } catch {
+        return `Restaurant #${rid}`;
+      }
+    }
+
+    async function loadCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let list = document.getElementById("cart-list");
+      let totalElement = document.getElementById("total");
+      let total = 0;
+
+      list.innerHTML = "";
+
+      if (cart.length === 0) {
+        list.innerHTML = `<div class="alert alert-warning text-center">Your cart is empty</div>`;
+        totalElement.innerText = "";
+        return;
+      }
+
+      let grouped = {};
+      cart.forEach(item => {
+        if (!grouped[item.restaurant_id]) grouped[item.restaurant_id] = [];
+        grouped[item.restaurant_id].push(item);
+      });
+
+      for (let rid in grouped) {
+        let restaurantDiv = document.createElement("div");
+        restaurantDiv.className = "restaurant-cart";
+
+        // Fetch restaurant name from DB
+        let restaurantName = await getRestaurantName(rid);
+        restaurantDiv.innerHTML = `<h5>🍴 ${restaurantName}</h5>`;
+
+        grouped[rid].forEach(item => {
+          let div = document.createElement("div");
+          div.className = "cart-card";
+
+          div.innerHTML = `
+            <div class="cart-info">
+              <h6>${item.name}</h6>
+              <div class="cart-qty">
+                <button class="qty-btn" onclick="updateQty(${item.menu_item_id}, ${item.restaurant_id}, -1)">➖</button>
+                <span>${item.qty || 1}</span>
+                <button class="qty-btn" onclick="updateQty(${item.menu_item_id}, ${item.restaurant_id}, 1)">➕</button>
+              </div>
+            </div>
+            <div class="cart-price">₹${item.price * (item.qty || 1)}</div>
+          `;
+
+          restaurantDiv.appendChild(div);
+          total += item.price * (item.qty || 1);
+        });
+
+        list.appendChild(restaurantDiv);
+      }
+
+      totalElement.innerText = `Total: ₹${total}`;
+    }
+
+    function updateQty(id, restaurantId, change) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let item = cart.find(i => i.menu_item_id === id && i.restaurant_id === restaurantId);
+
+      if (item) {
+        item.qty += change;
+        if (item.qty <= 0) {
+          cart = cart.filter(i => !(i.menu_item_id === id && i.restaurant_id === restaurantId));
+        }
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    function clearCart() {
+      localStorage.removeItem("cart");
+      loadCart();
+    }
+
+    document.addEventListener("DOMContentLoaded", loadCart);
+  </script>
+{% endblock %}

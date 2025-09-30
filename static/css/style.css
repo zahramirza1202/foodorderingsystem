@@ -1,0 +1,224 @@
+/* Menu container */
+.menu-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Menu item card */
+.menu-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Left content */
+.menu-info {
+  flex: 1;
+}
+
+.menu-info h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  color: #222;
+}
+
+.menu-info .price {
+  margin: 6px 0;
+  font-weight: bold;
+  color: #333;
+}
+
+.menu-info .rating {
+  font-size: 0.9rem;
+  color: #388e3c;
+  font-weight: 600;
+}
+
+/* Right side (image + button) */
+.menu-right {
+  text-align: center;
+}
+
+.menu-right img {
+  width: 120px;
+  height: 90px;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-bottom: 6px;
+}
+
+.add-btn {
+  background: #0f9d58; /* Swiggy green */
+  color: #fff;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #0c7a43;
+}
+
+/* ===== Orders Page Styling ===== */
+
+/* Pink accent (you can change to #0d6efd for blue, #20c997 for teal, etc.) */
+.text-pink {
+  color:  #000;
+}
+/* Order card */
+.order-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e5e5e5;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Order header (number + total) */
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.order-header h5 {
+  margin: 0;
+  font-weight: 600;
+  color: #0d6efd; /* bootstrap blue */
+}
+
+.order-total {
+  font-weight: 700;
+  color: #d63384; /* pink accent */
+  font-size: 1rem;
+}
+
+/* Info text */
+.order-card p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+/* Items list */
+.order-card ul {
+  margin: 10px 0 0 0;
+  padding-left: 20px;
+}
+
+.order-card li {
+  font-size: 0.9rem;
+  margin: 3px 0;
+}
+
+/* ===== Status Badges (Black + Green theme) ===== */
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Order completed → Green */
+.status-badge.completed { background: #0f9d58; }  
+
+/* Order pending → Grey */
+.status-badge.pending { background: #6c757d; }  
+
+/* Order cancelled → Black */
+.status-badge.cancelled { background: #000; }  
+
+/* Order in progress → Dark Green */
+.status-badge.inprogress { background: #2e7d32; }
+
+/* Headings */
+h1 {
+  font-weight: 700;
+  color: #2e7d32; /* Green accent */
+  text-align: center;
+}
+
+h2 {
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Grid Layout */
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 10px;
+}
+
+/* Restaurant Card */
+.restaurant-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+/* Card Title */
+.restaurant-card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Location */
+.restaurant-card p {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+/* Button */
+.restaurant-card .btn {
+  background-color: #0f9d58; /* Green accent */
+  color: white;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease-in-out;
+  text-decoration: none;
+}
+
+.restaurant-card .btn:hover {
+  background-color: #0c7a43;
+}
+
